@@ -1,2 +1,20 @@
-# classical-computer-vision
-Classical vision algorithms and a NumPy-based document rectification pipeline.
+# Classical Computer Vision
+
+Selected implementations from a Fundamentals of Computer Vision course project. The focus is on classical methods and an end-to-end document scanner; course-provided assessment text, datasets, and evaluation outputs are excluded.
+
+## Methods
+
+- Multiscale edge and boundary detection with non-maximum suppression
+- Edge-aware single-image super-resolution
+- Cell counting using adaptive thresholding and morphology
+- Illuminant estimation using Shades-of-Gray variants
+- Document rectification using manual convolution, Sobel gradients, weighted Hough voting, homography estimation, perspective warping, and shadow correction
+
+## Usage
+
+```bash
+python -m pip install -r requirements.txt
+python document_scanner.py path/to/document.jpg scan.png
+```
+
+The reusable functions live in `vision_methods.py` and `document_scanner.py`. Images should be provided by the user. This extraction uses Pillow for image I/O and bicubic resizing, and SciPy for the shared Gaussian blur helper; the document scanner implements its core algorithm with NumPy. The original course evaluation pipeline is not included. No benchmark scores are claimed for this standalone packaging.
