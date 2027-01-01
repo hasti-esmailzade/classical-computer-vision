@@ -18,3 +18,8 @@ python document_scanner.py path/to/document.jpg scan.png
 ```
 
 The reusable functions live in `vision_methods.py` and `document_scanner.py`. Images should be provided by the user. This extraction uses Pillow for image I/O and bicubic resizing, and SciPy for the shared Gaussian blur helper; the document scanner implements its core algorithm with NumPy. The original course evaluation pipeline is not included. No benchmark scores are claimed for this standalone packaging.
+
+## Validation
+Four unit tests cover all eight classical vision methods (shape, finite values, cell mask and illuminant normalization). All six regular original document photographs were processed successfully by the scanner CLI and produced readable PNG files. These checks establish execution, not quantitative benchmark accuracy. The separate known failure-case photograph was not included.
+
+Run: `python -m unittest -v`.
