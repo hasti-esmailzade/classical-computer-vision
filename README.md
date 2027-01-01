@@ -1,5 +1,7 @@
 # Classical Computer Vision
 
+[![CI](https://github.com/hasti-esmailzade/classical-computer-vision/actions/workflows/ci.yml/badge.svg)](https://github.com/hasti-esmailzade/classical-computer-vision/actions/workflows/ci.yml)
+
 Selected implementations from a Fundamentals of Computer Vision course project. The focus is on classical methods and an end-to-end document scanner; course-provided assessment text, datasets, and evaluation outputs are excluded.
 
 ## Methods
@@ -23,3 +25,8 @@ The reusable functions live in `vision_methods.py` and `document_scanner.py`. Im
 Four unit tests cover all eight classical vision methods (shape, finite values, cell mask and illuminant normalization). All six regular original document photographs were processed successfully by the scanner CLI and produced readable PNG files. These checks establish execution, not quantitative benchmark accuracy. The separate known failure-case photograph was not included.
 
 Run: `python -m unittest -v`.
+
+## Reproducible demonstration
+![Original synthetic document and rectified image](results/document-demo.svg)
+
+On one synthetic document with known corners, unweighted Hough voting achieved 1.71 px corner RMSE; weighted voting and cleanup achieved 1.57 px. This is a diagnostic example, not a statistically meaningful benchmark. Reproduce with `python demo.py --output results`. [Raw metrics](results/demo-metrics.json).
