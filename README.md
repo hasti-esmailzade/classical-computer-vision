@@ -30,3 +30,7 @@ Run: `python -m unittest -v`.
 ![Original synthetic document and rectified image](results/document-demo.svg)
 
 On one synthetic document with known corners, unweighted Hough voting achieved 1.71 px corner RMSE; weighted voting and cleanup achieved 1.57 px. This is a diagnostic example, not a statistically meaningful benchmark. Reproduce with `python demo.py --output results`. [Raw metrics](results/demo-metrics.json).
+
+## Robust fitting and advanced segmentation
+
+Additional AI-assisted coursework implementations recovered from the original robust-fitting notebook: ordinary and total least squares, iterative multi-line RANSAC, gradient-guided Hough voting with peak suppression, multi-level Otsu thresholding, mean-shift segmentation (SciPy KD-tree and scikit-image Lab conversion), and marker-based watershed. See `robust_segmentation.py`. Synthetic validation covers six cases in `test_robust_segmentation.py`; five were executed locally, with the remaining mean-shift case assigned to CI. No original assignment assets or unverified benchmark results are distributed.
